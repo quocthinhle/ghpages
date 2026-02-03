@@ -1,0 +1,150 @@
+/* Minimal styling to keep the focus on the game board. */
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --snake: #22c55e;
+  --food: #f97316;
+  --grid-line: #1f2937;
+  --text: #e5e7eb;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 20% 20%, #111827, #0b1224 50%, #0a1020);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: min(720px, 100%);
+  padding: 24px 16px 48px;
+}
+
+.hero h1 {
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+
+.subhead {
+  margin: 0 0 16px;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.hud {
+  background: var(--panel);
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.stat {
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  background: #1f2937;
+  color: var(--text);
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--snake);
+  outline-offset: 2px;
+}
+
+.board-wrapper {
+  position: relative;
+  margin: 18px 0 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b1220;
+  border: 1px solid #1f2937;
+}
+
+.grid {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: calc(100% / 20) calc(100% / 20);
+}
+
+.piece {
+  position: absolute;
+  background: var(--snake);
+  border-radius: 6px;
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s linear;
+}
+
+.food-dot {
+  position: absolute;
+  background: radial-gradient(circle at 50% 45%, #fb923c, #f97316 60%, #c2410c);
+  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  box-shadow: 0 0 6px rgba(249, 115, 22, 0.4);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.78);
+  color: var(--text);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.overlay.show {
+  display: flex;
+}
+
+.onscreen-controls {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.control-row {
+  display: flex;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-auto-rows: 20px;
+  }
+}
